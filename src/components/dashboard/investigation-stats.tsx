@@ -1,6 +1,9 @@
+"use client";
 
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
-import { Search, Briefcase, Gavel, AlertCircle } from "lucide-react";
+import { Search, Briefcase, Gavel, AlertCircle, FileText, Download } from "lucide-react";
+import { useToast } from "@/hooks/use-toast";
+import { Button } from "@/components/ui/button";
 
 interface CBIStats {
   totalCases: number;
@@ -15,62 +18,80 @@ interface CBIStats {
 }
 
 export function InvestigationStats({ stats }: { stats: CBIStats }) {
+  const { toast } = useToast();
+
+  const handleStatClick = (label: string) => {
+    toast({
+      title: "Generating Report",
+      description: `Downloading full dataset for ${label}...`,
+    });
+  };
+
   return (
-    <Card className="border-accent/10 h-full">
-      <CardHeader>
-        <CardTitle className="font-headline flex items-center gap-2">
-          <Search className="w-5 h-5 text-accent" />
-          CBI & Investigation Agencies (जांच एजेंसियां)
+    <Card className="border-white/10 bg-card/30 h-full">
+      <CardHeader className="flex flex-row items-center justify-between">
+        <CardTitle className="font-headline text-lg flex items-center gap-2">
+          <Search className="w-5 h-5 text-primary" />
+          Investigation Agencies (जांच)
         </CardTitle>
+        <Button variant="ghost" size="icon" className="active-icon" onClick={() => handleStatClick("All Agencies")}>
+          <Download className="w-4 h-4" />
+        </Button>
       </CardHeader>
       <CardContent className="space-y-6">
         <div className="grid grid-cols-2 gap-4">
-          <div className="p-4 rounded-lg bg-primary/10 border border-primary/20 space-y-1">
-            <p className="text-xs text-muted-foreground uppercase tracking-wider">Total Cases</p>
-            <p className="text-2xl font-bold font-headline">{stats.totalCases}</p>
+          <div 
+            className="p-4 rounded-lg bg-primary/5 border border-primary/20 space-y-1 hover:bg-primary/10 transition-colors cursor-pointer group"
+            onClick={() => handleStatClick("Total Cases")}
+          >
+            <p className="text-[10px] text-muted-foreground uppercase font-black tracking-widest">Total Cases</p>
+            <p className="text-2xl font-black font-headline text-primary group-hover:scale-105 transition-transform">{stats.totalCases}</p>
           </div>
-          <div className="p-4 rounded-lg bg-accent/10 border border-accent/20 space-y-1">
-            <p className="text-xs text-muted-foreground uppercase tracking-wider">Conviction Rate</p>
+          <div 
+            className="p-4 rounded-lg bg-primary/5 border border-primary/20 space-y-1 hover:bg-primary/10 transition-colors cursor-pointer group"
+            onClick={() => handleStatClick("Conviction Rate")}
+          >
+            <p className="text-[10px] text-muted-foreground uppercase font-black tracking-widest">Conviction Rate</p>
             <div className="flex items-center gap-2">
-              <p className="text-2xl font-bold font-headline">{stats.convictionRatePercent}%</p>
+              <p className="text-2xl font-black font-headline text-primary group-hover:scale-105 transition-transform">{stats.convictionRatePercent}%</p>
               <span className="text-lg">{stats.convictionStatus}</span>
             </div>
           </div>
         </div>
 
         <div className="space-y-4">
-          <h4 className="text-sm font-semibold text-muted-foreground border-b border-white/5 pb-1">Operational Flow (Monthly)</h4>
-          <div className="flex justify-between text-sm">
-            <span>New Cases Registered</span>
-            <span className="font-bold text-accent">+{stats.newCasesMonthly}</span>
+          <h4 className="text-[10px] font-black uppercase text-muted-foreground tracking-widest border-b border-white/10 pb-2">Operational Flow (Monthly)</h4>
+          <div className="flex justify-between items-center text-sm p-1 rounded hover:bg-white/5 transition-all cursor-pointer group" onClick={() => handleStatClick("New Cases")}>
+            <span className="font-medium">New Cases Registered</span>
+            <span className="font-black text-primary group-hover:scale-110 transition-transform">+{stats.newCasesMonthly}</span>
           </div>
-          <div className="flex justify-between text-sm">
-            <span>Cases Disposed</span>
-            <span className="font-bold text-green-500">{stats.disposedCasesMonthly}</span>
+          <div className="flex justify-between items-center text-sm p-1 rounded hover:bg-white/5 transition-all cursor-pointer group" onClick={() => handleStatClick("Disposed Cases")}>
+            <span className="font-medium">Cases Disposed</span>
+            <span className="font-black text-primary group-hover:scale-110 transition-transform">{stats.disposedCasesMonthly}</span>
           </div>
-          <div className="flex justify-between text-sm">
-            <span>Chargesheets Filed</span>
-            <span className="font-bold">{stats.chargesheetsFiled}</span>
+          <div className="flex justify-between items-center text-sm p-1 rounded hover:bg-white/5 transition-all cursor-pointer group" onClick={() => handleStatClick("Chargesheets")}>
+            <span className="font-medium">Chargesheets Filed</span>
+            <span className="font-black text-primary group-hover:scale-110 transition-transform">{stats.chargesheetsFiled}</span>
           </div>
         </div>
 
-        <div className="space-y-4 bg-muted/10 p-4 rounded-lg">
-          <h4 className="text-sm font-semibold flex items-center gap-2">
-            <Gavel className="w-4 h-4 text-red-400" />
+        <div className="space-y-4 bg-primary/5 p-4 rounded-lg border border-primary/10 hover:border-primary/30 transition-all">
+          <h4 className="text-[10px] font-black uppercase flex items-center gap-2 tracking-widest text-primary">
+            <Gavel className="w-4 h-4 text-destructive" />
             Corruption Tracking
           </h4>
           <div className="grid grid-cols-3 gap-2 text-center">
-            <div className="space-y-1">
-              <p className="text-[10px] text-muted-foreground uppercase">Total</p>
-              <p className="text-sm font-bold">{stats.corruptionCasesTotal}</p>
+            <div className="space-y-1 cursor-pointer hover:bg-white/5 p-1 rounded transition-all" onClick={() => handleStatClick("Corruption Total")}>
+              <p className="text-[9px] text-muted-foreground uppercase font-bold">Total</p>
+              <p className="text-sm font-black text-primary">{stats.corruptionCasesTotal}</p>
             </div>
-            <div className="space-y-1">
-              <p className="text-[10px] text-muted-foreground uppercase">High Officials</p>
-              <p className="text-sm font-bold text-red-400">{stats.corruptionHighOfficials}</p>
+            <div className="space-y-1 cursor-pointer hover:bg-white/5 p-1 rounded transition-all" onClick={() => handleStatClick("High Officials")}>
+              <p className="text-[9px] text-muted-foreground uppercase font-bold">High Off.</p>
+              <p className="text-sm font-black text-destructive">{stats.corruptionHighOfficials}</p>
             </div>
-            <div className="space-y-1">
-              <p className="text-[10px] text-muted-foreground uppercase">Pending</p>
-              <p className="text-sm font-bold text-yellow-400">{stats.corruptionActionPending}</p>
+            <div className="space-y-1 cursor-pointer hover:bg-white/5 p-1 rounded transition-all" onClick={() => handleStatClick("Pending Action")}>
+              <p className="text-[9px] text-muted-foreground uppercase font-bold">Pending</p>
+              <p className="text-sm font-black text-yellow-500">{stats.corruptionActionPending}</p>
             </div>
           </div>
         </div>

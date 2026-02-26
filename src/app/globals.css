@@ -1,31 +1,30 @@
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   :root {
-    --background: 228 15% 12%;
-    --foreground: 210 20% 98%;
-    --card: 228 15% 15%;
-    --card-foreground: 210 20% 98%;
-    --popover: 228 15% 12%;
-    --popover-foreground: 210 20% 98%;
-    --primary: 221 70% 50%;
-    --primary-foreground: 210 20% 98%;
-    --secondary: 228 15% 20%;
-    --secondary-foreground: 210 20% 98%;
-    --muted: 228 15% 25%;
-    --muted-foreground: 215 15% 65%;
-    --accent: 191 82% 56%;
-    --accent-foreground: 228 15% 12%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 20% 98%;
-    --border: 228 15% 25%;
-    --input: 228 15% 25%;
-    --ring: 221 70% 50%;
-    --chart-1: 221 70% 50%;
-    --chart-2: 191 82% 56%;
+    --background: 0 0% 3%;
+    --foreground: 0 0% 100%;
+    --card: 210 16% 9%;
+    --card-foreground: 0 0% 100%;
+    --popover: 0 0% 3%;
+    --popover-foreground: 0 0% 100%;
+    --primary: 173 94% 49%;
+    --primary-foreground: 210 16% 9%;
+    --secondary: 207 20% 10%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 210 16% 15%;
+    --muted-foreground: 210 16% 70%;
+    --accent: 173 94% 49%;
+    --accent-foreground: 0 0% 3%;
+    --destructive: 358 93% 55%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 210 16% 15%;
+    --input: 210 16% 15%;
+    --ring: 173 94% 49%;
+    --chart-1: 173 94% 49%;
+    --chart-2: 358 93% 55%;
     --chart-3: 160 60% 45%;
     --chart-4: 30 80% 55%;
     --chart-5: 340 75% 55%;
@@ -43,4 +42,17 @@
   h1, h2, h3, h4, h5, h6 {
     @apply font-headline tracking-tight;
   }
+}
+
+.neon-glow {
+  box-shadow: 0 0 10px rgba(7, 241, 214, 0.2);
+}
+
+.neon-border:hover {
+  border-color: #07F1D6;
+  box-shadow: 0 0 15px rgba(7, 241, 214, 0.3);
+}
+
+.active-icon {
+  @apply transition-all duration-300 hover:scale-110 hover:text-primary cursor-pointer active:scale-95;
 }

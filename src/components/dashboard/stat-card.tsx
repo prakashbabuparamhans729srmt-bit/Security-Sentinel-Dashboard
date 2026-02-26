@@ -1,4 +1,3 @@
-
 import { Card } from "@/components/ui/card";
 import { LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -11,22 +10,35 @@ interface StatCardProps {
   trend?: string;
   trendType?: "up" | "down";
   className?: string;
+  onClick?: () => void;
 }
 
-export function StatCard({ title, value, subtitle, icon: Icon, trend, trendType, className }: StatCardProps) {
+export function StatCard({ title, value, subtitle, icon: Icon, trend, trendType, className, onClick }: StatCardProps) {
   return (
-    <Card className={cn("p-6 flex flex-col gap-2 relative overflow-hidden group hover:border-accent/50 transition-colors", className)}>
-      <div className="absolute top-2 right-2 opacity-10 group-hover:opacity-20 transition-opacity">
-        <Icon className="w-12 h-12" />
+    <Card 
+      className={cn(
+        "p-6 flex flex-col gap-2 relative overflow-hidden group border-white/10 bg-card/40 backdrop-blur-sm transition-all duration-300 cursor-pointer active:scale-95",
+        "hover:border-primary/50 hover:bg-primary/5 hover:translate-y-[-2px]",
+        className
+      )}
+      onClick={onClick}
+    >
+      <div className="absolute -top-2 -right-2 opacity-5 group-hover:opacity-20 transition-all duration-500 group-hover:scale-125">
+        <Icon className="w-20 h-20 text-primary" />
       </div>
-      <div className="flex items-center gap-2 text-muted-foreground text-sm font-medium">
+      <div className="flex items-center gap-2 text-muted-foreground text-xs font-bold uppercase tracking-wider group-hover:text-primary transition-colors">
         <Icon className="w-4 h-4" />
         {title}
       </div>
-      <div className="text-3xl font-bold font-headline">{value}</div>
-      {subtitle && <div className="text-xs text-muted-foreground">{subtitle}</div>}
+      <div className="text-3xl font-bold font-headline text-foreground group-hover:text-primary transition-colors">
+        {value}
+      </div>
+      {subtitle && <div className="text-[10px] text-muted-foreground font-medium">{subtitle}</div>}
       {trend && (
-        <div className={cn("text-xs font-semibold mt-1", trendType === "up" ? "text-green-500" : "text-red-500")}>
+        <div className={cn(
+          "text-[10px] font-extrabold mt-1 px-2 py-0.5 rounded-full inline-block w-fit", 
+          trendType === "up" ? "text-primary bg-primary/10" : "text-destructive bg-destructive/10"
+        )}>
           {trend}
         </div>
       )}
