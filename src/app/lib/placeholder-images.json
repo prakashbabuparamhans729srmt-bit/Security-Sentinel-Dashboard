@@ -1,0 +1,17 @@
+
+{
+  "placeholderImages": [
+    {
+      "id": "security-hero",
+      "description": "High-tech security operations center",
+      "imageUrl": "https://picsum.photos/seed/security1/1200/600",
+      "imageHint": "security center"
+    },
+    {
+      "id": "police-patrol",
+      "description": "Police patrol vehicle at night",
+      "imageUrl": "https://picsum.photos/seed/police2/800/400",
+      "imageHint": "police car"
+    }
+  ]
+}
