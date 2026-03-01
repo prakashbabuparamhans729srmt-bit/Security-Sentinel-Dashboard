@@ -22,7 +22,11 @@ import {
   Filter,
   Heart,
   BarChart3,
-  Clock
+  Clock,
+  LayoutDashboard,
+  ShieldCheck,
+  ClipboardList,
+  Map as MapIcon
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -37,6 +41,8 @@ import { InvestigationStats } from "@/components/dashboard/investigation-stats";
 import { DisasterResponseTimes } from "@/components/dashboard/disaster-response-times";
 import { MartyrsMemorial } from "@/components/dashboard/martyrs-memorial";
 import { DataEntryForm } from "@/components/dashboard/data-entry-form";
+import { GeographicView } from "@/components/dashboard/geographic-view";
+import { StatePoliceTable } from "@/components/dashboard/state-police-table";
 import { SECURITY_DASHBOARD_DATA } from "@/lib/data-mock";
 import { adminProactiveSecurityAlerts } from "@/ai/flows/admin-proactive-security-alerts-flow";
 import { type AdminProactiveSecurityAlertsOutput } from "@/ai/flows/admin-proactive-security-alerts-schemas";
@@ -86,10 +92,10 @@ export default function SecuritySentinelDashboard() {
           
           <nav className="hidden xl:flex items-center gap-1">
             {[
-              { name: "होम", icon: Shield },
+              { name: "होम", icon: LayoutDashboard },
               { name: "पुलिस", icon: UserCheck },
               { name: "अर्धसैनिक", icon: Users },
-              { name: "सीमा", icon: MapPin },
+              { name: "सीमा", icon: ShieldCheck },
               { name: "आपदा", icon: Activity },
               { name: "जांच", icon: Search },
               { name: "रिपोर्ट", icon: FileText },
@@ -110,6 +116,9 @@ export default function SecuritySentinelDashboard() {
 
           <div className="flex items-center gap-3">
             <div className="flex items-center gap-1">
+              <div className="hidden lg:flex items-center px-3 py-1 bg-white/5 border border-white/10 rounded-md text-xs font-bold text-muted-foreground mr-2">
+                📅 {data.currentDate}
+              </div>
               <Button variant="ghost" size="icon" className="active-icon" onClick={() => handleIconClick("Notifications")}>
                 <Bell className="w-5 h-5" />
               </Button>
@@ -118,8 +127,8 @@ export default function SecuritySentinelDashboard() {
               </Button>
               <div className="h-8 w-px bg-white/10 mx-2" />
               <div className="text-right hidden sm:block">
-                <p className="text-xs font-medium text-primary">{data.currentDate}</p>
-                <p className="text-[10px] text-muted-foreground uppercase tracking-wider">एडमिन पैनल</p>
+                <p className="text-xs font-bold text-primary">एडमिन पैनल</p>
+                <p className="text-[10px] text-muted-foreground uppercase tracking-wider">कमांड एंड कंट्रोल</p>
               </div>
               <div 
                 className="w-9 h-9 ml-2 rounded-full bg-primary/20 border border-primary/30 flex items-center justify-center text-primary font-bold cursor-pointer hover:bg-primary hover:text-background transition-all"
@@ -219,7 +228,9 @@ export default function SecuritySentinelDashboard() {
         {/* Geographic & Tables */}
         <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
           <div className="xl:col-span-2 space-y-6">
+            <GeographicView deployments={data.geographicDeployments} />
             <ForceTable forces={data.forceDetails} />
+            <StatePoliceTable states={data.statePoliceStatus} />
             
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {/* NDRF Section */}
@@ -227,7 +238,7 @@ export default function SecuritySentinelDashboard() {
                 <CardHeader className="flex flex-row items-center justify-between">
                   <CardTitle className="font-headline text-lg flex items-center gap-2 text-primary">
                     <Activity className="w-5 h-5" />
-                    NDRF आपदा प्रतिक्रिया बल स्थिति
+                    🚨 आपदा प्रतिक्रिया बल (NDRF) स्थिति
                   </CardTitle>
                 </CardHeader>
                 <div className="px-6 pb-6 space-y-4">
@@ -249,7 +260,7 @@ export default function SecuritySentinelDashboard() {
                 </div>
               </Card>
 
-              {/* Police Metrics comparison as per ASCII */}
+              {/* Police Metrics comparison */}
               <Card className="border-white/10 hover:border-primary/30 transition-all bg-card/30">
                 <CardHeader>
                   <CardTitle className="font-headline text-lg flex items-center gap-2 text-primary">
@@ -288,7 +299,7 @@ export default function SecuritySentinelDashboard() {
             <BorderSecurity borders={data.borderSecurityStatus} />
             <InvestigationStats stats={data.investigationAgencyStatus} />
             
-            {/* Female Police Stats box as per ASCII */}
+            {/* Female Police Stats box */}
             <Card className="border-white/10 bg-card/30">
                <CardHeader>
                  <CardTitle className="font-headline text-lg flex items-center gap-2 text-primary">
