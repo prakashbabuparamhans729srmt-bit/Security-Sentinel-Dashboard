@@ -30,11 +30,11 @@ export const SECURITY_DASHBOARD_DATA: AdminProactiveSecurityAlertsInput = {
   ndrfDeployment: {
     totalTeams: 28,
     teamDeployments: [
-      { region: "Uttarakhand", teams: 4, status: "🟡", reason: "Flood Potential" },
-      { region: "Assam", teams: 6, status: "🔴", reason: "Brahmaputra Water Levels" },
-      { region: "Bihar", teams: 5, status: "🔴", reason: "Flood Relief Operations" },
-      { region: "Coastal Areas", teams: 8, status: "🟡", reason: "Cyclone Alert" },
-      { region: "Reserve", teams: 5, status: "🟢", reason: "Headquarters" },
+      { region: "Uttarakhand", teams: 4, status: "🟡", reason: "बाढ़ संभावित" },
+      { region: "Assam", teams: 6, status: "🔴", reason: "ब्रह्मपुत्र में जलस्तर" },
+      { region: "Bihar", teams: 5, status: "🔴", reason: "बाढ़ राहत कार्य" },
+      { region: "Coastal Areas", teams: 8, status: "🟡", reason: "चक्रवात अलर्ट" },
+      { region: "Reserve", teams: 5, status: "🟢", reason: "मुख्यालय" },
     ],
   },
   borderSecurityStatus: [
@@ -72,10 +72,10 @@ export const SECURITY_DASHBOARD_DATA: AdminProactiveSecurityAlertsInput = {
     { year: 2026, western: 312, eastern: 112, northern: 61 },
   ],
   averageDisasterResponseTimes: [
-    { disasterType: "Flood", averageResponseTimeHours: 4.5, status: "🟡" },
-    { disasterType: "Cyclone", averageResponseTimeHours: 6.2, status: "🟢" },
-    { disasterType: "Earthquake", averageResponseTimeHours: 3.8, status: "🟢" },
-    { disasterType: "Landslide", averageResponseTimeHours: 8.9, status: "🔴" },
-    { disasterType: "Fire Incidents", averageResponseTimeHours: 2.3, status: "🟢" },
+    { disasterType: "Flood (बाढ़)", averageResponseTimeHours: 4.5, status: "🟡" },
+    { disasterType: "Cyclone (चक्रवात)", averageResponseTimeHours: 6.2, status: "🟢" },
+    { disasterType: "Earthquake (भूकंप)", averageResponseTimeHours: 3.8, status: "🟢" },
+    { disasterType: "Landslide (भूस्खलन)", averageResponseTimeHours: 8.9, status: "🔴" },
+    { disasterType: "Fire Incidents (आग)", averageResponseTimeHours: 2.3, status: "🟢" },
   ],
 };
