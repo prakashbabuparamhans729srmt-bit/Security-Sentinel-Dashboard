@@ -37,7 +37,7 @@ Aircraft/Helicopters: {{{mainMetrics.aircraftHelicopters}}} (New this year: {{{m
 **3. Geographic Deployments:**
 {{#each geographicDeployments}}
 - Region: {{region}}, Personnel: {{personnel}}, Current Status: {{status}}
-{{/each}
+{{/each}}
 
 **4. NDRF Disaster Response Force Status:**
 Total NDRF Teams: {{{ndrfDeployment.totalTeams}}}
