@@ -17,15 +17,15 @@ import {
 } from "@/components/ui/dialog";
 import { useToast } from "@/hooks/use-toast";
 
-export function DataEntryForm() {
+export function DataEntryForm({ labels }: { labels: Record<string, string> }) {
   const { toast } = useToast();
   const [open, setOpen] = useState(false);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     toast({
-      title: "डेटा सबमिट किया गया",
-      description: "सुरक्षा बल विवरण सफलतापूर्वक अपडेट कर दिया गया है।",
+      title: "Data Submitted",
+      description: "Security force details updated successfully.",
     });
     setOpen(false);
   };
@@ -33,52 +33,52 @@ export function DataEntryForm() {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button size="sm" className="bg-primary text-background hover:bg-primary/90 font-bold">
-          <Plus className="w-4 h-4 mr-2" /> नई तैनाती / डेटा एंट्री
+        <Button size="sm" className="bg-primary text-background hover:bg-primary/90 font-bold uppercase text-[10px] tracking-widest">
+          <Plus className="w-4 h-4 mr-2" /> {labels.dataEntry}
         </Button>
       </DialogTrigger>
-      <DialogContent className="bg-card border-white/10 sm:max-w-[425px]">
+      <DialogContent className="bg-card border-primary/20 sm:max-w-[425px]">
         <DialogHeader>
-          <DialogTitle className="text-primary font-headline flex items-center gap-2">
+          <DialogTitle className="text-primary font-headline flex items-center gap-2 uppercase tracking-tight">
             <FileText className="w-5 h-5" />
-            सुरक्षा बल डेटा एंट्री फॉर्म
+            {labels.dataEntry} Form
           </DialogTitle>
           <DialogDescription className="text-muted-foreground">
-            नए सुरक्षा बल का विवरण दर्ज करें या वर्तमान तैनाती अपडेट करें।
+            Enter new security force details or update current deployments.
           </DialogDescription>
         </DialogHeader>
         <form onSubmit={handleSubmit} className="space-y-4 py-4">
           <div className="space-y-2">
-            <Label htmlFor="forceName">बल का नाम</Label>
-            <Input id="forceName" placeholder="e.g. ITBP, BSF" className="bg-background/50 border-white/10" required />
+            <Label htmlFor="forceName">Force Name</Label>
+            <Input id="forceName" placeholder="e.g. ITBP, BSF" className="bg-background/50 border-white/10 text-primary" required />
           </div>
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-2">
-              <Label htmlFor="sanctioned">स्वीकृत संख्या</Label>
-              <Input id="sanctioned" type="number" placeholder="0" className="bg-background/50 border-white/10" required />
+              <Label htmlFor="sanctioned">Sanctioned</Label>
+              <Input id="sanctioned" type="number" placeholder="0" className="bg-background/50 border-white/10 text-primary" required />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="deployed">तैनात संख्या</Label>
-              <Input id="deployed" type="number" placeholder="0" className="bg-background/50 border-white/10" required />
+              <Label htmlFor="deployed">Deployed</Label>
+              <Input id="deployed" type="number" placeholder="0" className="bg-background/50 border-white/10 text-primary" required />
             </div>
           </div>
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-2">
-              <Label htmlFor="posts">सीमा चौकियां</Label>
-              <Input id="posts" type="number" placeholder="0" className="bg-background/50 border-white/10" />
+              <Label htmlFor="posts">Border Posts</Label>
+              <Input id="posts" type="number" placeholder="0" className="bg-background/50 border-white/10 text-primary" />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="aircraft">हेलिकॉप्टर/विमान</Label>
-              <Input id="aircraft" type="number" placeholder="0" className="bg-background/50 border-white/10" />
+              <Label htmlFor="aircraft">Aircraft/Heli</Label>
+              <Input id="aircraft" type="number" placeholder="0" className="bg-background/50 border-white/10 text-primary" />
             </div>
           </div>
           <div className="space-y-2">
-            <Label htmlFor="mission">वर्तमान अभियान</Label>
-            <Input id="mission" placeholder="अभियान का नाम दर्ज करें" className="bg-background/50 border-white/10" />
+            <Label htmlFor="mission">Current Mission</Label>
+            <Input id="mission" placeholder="Mission Name" className="bg-background/50 border-white/10 text-primary" />
           </div>
           <DialogFooter className="pt-4">
-            <Button type="submit" className="w-full bg-primary text-background hover:bg-primary/90 font-bold">
-              सबमिट करें
+            <Button type="submit" className="w-full bg-primary text-background hover:bg-primary/90 font-bold uppercase tracking-widest">
+              Submit Record
             </Button>
           </DialogFooter>
         </form>

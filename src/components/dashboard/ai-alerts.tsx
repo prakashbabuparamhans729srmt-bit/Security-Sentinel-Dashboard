@@ -1,3 +1,4 @@
+
 "use client";
 
 import { type AdminProactiveSecurityAlertsOutput } from "@/ai/flows/admin-proactive-security-alerts-schemas";
@@ -10,9 +11,10 @@ import { useToast } from "@/hooks/use-toast";
 interface AIAlertsProps {
   alerts: AdminProactiveSecurityAlertsOutput | null;
   isLoading: boolean;
+  labels: Record<string, string>;
 }
 
-export function AIAlerts({ alerts, isLoading }: AIAlertsProps) {
+export function AIAlerts({ alerts, isLoading, labels }: AIAlertsProps) {
   const { toast } = useToast();
 
   const handleAlertClick = (message: string) => {
@@ -44,7 +46,7 @@ export function AIAlerts({ alerts, isLoading }: AIAlertsProps) {
         <div className="flex items-center justify-between mb-2">
           <div className="flex items-center gap-2">
             <AlertCircle className="w-5 h-5 text-primary" />
-            <h3 className="text-lg font-headline font-bold text-primary uppercase tracking-tight">Critical Intelligence Alerts</h3>
+            <h3 className="text-lg font-headline font-bold text-primary uppercase tracking-tight">{labels.aiInsights}</h3>
           </div>
           <span className="text-[10px] font-bold text-muted-foreground border border-white/10 px-2 py-1 rounded">AI ENGINE V2.5</span>
         </div>
@@ -87,7 +89,7 @@ export function AIAlerts({ alerts, isLoading }: AIAlertsProps) {
       <div className="space-y-4">
         <div className="flex items-center gap-2 mb-2">
           <Sparkles className="w-5 h-5 text-primary animate-pulse" />
-          <h3 className="text-lg font-headline font-bold text-primary uppercase tracking-tight">Strategic Insights</h3>
+          <h3 className="text-lg font-headline font-bold text-primary uppercase tracking-tight">{labels.strategicInsights}</h3>
         </div>
         <div className="space-y-3">
           {alerts.specialSuggestions.map((suggestion, idx) => (

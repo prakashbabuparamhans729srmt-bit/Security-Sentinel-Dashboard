@@ -1,3 +1,4 @@
+
 "use client";
 
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
@@ -17,22 +18,22 @@ interface CBIStats {
   corruptionActionPending: number;
 }
 
-export function InvestigationStats({ stats }: { stats: CBIStats }) {
+export function InvestigationStats({ stats, title }: { stats: CBIStats, title: string }) {
   const { toast } = useToast();
 
   const handleStatClick = (label: string) => {
     toast({
-      title: "Generating Report",
+      title: "Generating Intelligence Report",
       description: `Downloading full dataset for ${label}...`,
     });
   };
 
   return (
-    <Card className="border-white/10 bg-card/30 h-full">
+    <Card className="border-primary/20 bg-card/30 h-full">
       <CardHeader className="flex flex-row items-center justify-between">
-        <CardTitle className="font-headline text-lg flex items-center gap-2">
+        <CardTitle className="font-headline text-lg flex items-center gap-2 text-primary uppercase tracking-tight">
           <Search className="w-5 h-5 text-primary" />
-          Investigation Agencies (जांच)
+          {title}
         </CardTitle>
         <Button variant="ghost" size="icon" className="active-icon" onClick={() => handleStatClick("All Agencies")}>
           <Download className="w-4 h-4" />
@@ -60,7 +61,7 @@ export function InvestigationStats({ stats }: { stats: CBIStats }) {
         </div>
 
         <div className="space-y-4">
-          <h4 className="text-[10px] font-black uppercase text-muted-foreground tracking-widest border-b border-white/10 pb-2">Operational Flow (Monthly)</h4>
+          <h4 className="text-[10px] font-black uppercase text-muted-foreground tracking-widest border-b border-white/10 pb-2">Operational Flow</h4>
           <div className="flex justify-between items-center text-sm p-1 rounded hover:bg-white/5 transition-all cursor-pointer group" onClick={() => handleStatClick("New Cases")}>
             <span className="font-medium">New Cases Registered</span>
             <span className="font-black text-primary group-hover:scale-110 transition-transform">+{stats.newCasesMonthly}</span>

@@ -11,22 +11,22 @@ interface GeographicDeployment {
   status: "🔴" | "🟡" | "🟢";
 }
 
-export function GeographicView({ deployments }: { deployments: GeographicDeployment[] }) {
+export function GeographicView({ deployments, title }: { deployments: GeographicDeployment[], title: string }) {
   const { toast } = useToast();
 
   const handleRegionClick = (region: string) => {
     toast({
-      title: `क्षेत्रीय निगरानी (Regional Surveillance): ${region}`,
-      description: "सैटेलाइट फीड और तैनाती स्थिति सक्रिय की जा रही है...",
+      title: `Surveillance: ${region}`,
+      description: "Activating satellite feed and deployment status...",
     });
   };
 
   return (
     <Card className="border-primary/20 bg-card/40 backdrop-blur-sm shadow-2xl">
       <CardHeader>
-        <CardTitle className="font-headline text-lg flex items-center gap-2 text-primary">
+        <CardTitle className="font-headline text-lg flex items-center gap-2 text-primary uppercase tracking-tight">
           <Map className="w-5 h-5" />
-          भौगोलिक दृश्य (सुरक्षा बल तैनाती)
+          {title}
         </CardTitle>
       </CardHeader>
       <CardContent className="space-y-6">
@@ -36,12 +36,12 @@ export function GeographicView({ deployments }: { deployments: GeographicDeploym
         >
           <div className="absolute inset-0 bg-primary/5 animate-pulse" />
           <Map className="w-12 h-12 mb-2 group-hover:scale-110 transition-transform text-primary/40 relative z-10" />
-          <p className="text-sm font-black uppercase tracking-[0.3em] relative z-10 text-primary/60">[भारत का सुरक्षा मानचित्र]</p>
-          <p className="text-[10px] font-bold uppercase tracking-widest relative z-10">रियल-टाइम सैटेलाइट व्यू सक्रिय</p>
+          <p className="text-sm font-black uppercase tracking-[0.3em] relative z-10 text-primary/60">[Security Map of India]</p>
+          <p className="text-[10px] font-bold uppercase tracking-widest relative z-10">Real-time Satellite Feed Active</p>
         </div>
         
         <div className="space-y-3">
-          <p className="text-[10px] font-black text-muted-foreground uppercase tracking-widest border-l-2 border-primary pl-2">राज्यवार/सीमावार तैनाती:</p>
+          <p className="text-[10px] font-black text-muted-foreground uppercase tracking-widest border-l-2 border-primary pl-2">Regional Deployments:</p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             {deployments.map((dept, idx) => (
               <div 
@@ -54,7 +54,7 @@ export function GeographicView({ deployments }: { deployments: GeographicDeploym
                   <span className="text-sm font-black group-hover:text-primary transition-colors uppercase tracking-tight">{dept.region}</span>
                 </div>
                 <div className="flex items-center gap-4">
-                  <span className="text-xs font-mono font-black text-primary/80">{dept.personnel.toLocaleString()} जवान</span>
+                  <span className="text-xs font-mono font-black text-primary/80">{dept.personnel.toLocaleString()} Personnel</span>
                   <span className="text-xl hover:scale-150 transition-transform cursor-help">{dept.status}</span>
                 </div>
               </div>

@@ -1,3 +1,4 @@
+
 "use client";
 
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
@@ -13,7 +14,7 @@ interface BorderStatus {
   status: "🔴" | "🟡" | "🟢";
 }
 
-export function BorderSecurity({ borders }: { borders: BorderStatus[] }) {
+export function BorderSecurity({ borders, title }: { borders: BorderStatus[], title: string }) {
   const { toast } = useToast();
 
   const handleBorderClick = (name: string) => {
@@ -24,11 +25,11 @@ export function BorderSecurity({ borders }: { borders: BorderStatus[] }) {
   };
 
   return (
-    <Card className="border-white/10 bg-card/30 h-full overflow-hidden">
+    <Card className="border-primary/20 bg-card/30 h-full overflow-hidden">
       <CardHeader className="flex flex-row items-center justify-between">
-        <CardTitle className="font-headline text-lg flex items-center gap-2">
+        <CardTitle className="font-headline text-lg flex items-center gap-2 text-primary uppercase tracking-tight">
           <Shield className="w-5 h-5 text-primary" />
-          Border Security (सीमा सुरक्षा)
+          {title}
         </CardTitle>
         <Button variant="ghost" size="icon" className="active-icon" onClick={() => toast({ title: "Global Map View" })}>
           <ExternalLink className="w-4 h-4" />
@@ -58,7 +59,7 @@ export function BorderSecurity({ borders }: { borders: BorderStatus[] }) {
                 </div>
                 <div className="space-y-1 col-span-2 border-t border-white/5 pt-3 mt-1">
                   <p className="text-muted-foreground flex items-center gap-1">
-                    <AlertCircle className="w-3 h-3 text-destructive/50" /> Monthly Infiltration Attempts
+                    <AlertCircle className="w-3 h-3 text-destructive/50" /> Monthly Attempts
                   </p>
                   <p className={border.infiltrationAttemptsMonthly > 10 ? "text-destructive font-black text-base" : "font-bold text-sm"}>
                     {border.infiltrationAttemptsMonthly}

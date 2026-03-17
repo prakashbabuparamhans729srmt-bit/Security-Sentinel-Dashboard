@@ -9,30 +9,27 @@ import {
   Plane, 
   Search, 
   Bell, 
-  Plus, 
   TrendingUp, 
   History,
   Activity,
   UserCheck,
   Zap,
   Settings,
-  Menu,
   MessageSquare,
   FileText,
   Filter,
-  Heart,
   BarChart3,
   Clock,
   LayoutDashboard,
   ShieldCheck,
   ClipboardList,
-  Map as MapIcon,
-  Crosshair
+  Crosshair,
+  Globe
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
-import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
+import { Card, CardHeader, CardTitle } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { StatCard } from "@/components/dashboard/stat-card";
 import { ForceTable } from "@/components/dashboard/force-table";
@@ -48,12 +45,16 @@ import { SECURITY_DASHBOARD_DATA } from "@/lib/data-mock";
 import { adminProactiveSecurityAlerts } from "@/ai/flows/admin-proactive-security-alerts-flow";
 import { type AdminProactiveSecurityAlertsOutput } from "@/ai/flows/admin-proactive-security-alerts-schemas";
 import { useToast } from "@/hooks/use-toast";
+import { TRANSLATIONS, LANGUAGES, type LanguageCode } from "@/lib/translations";
 
 export default function SecuritySentinelDashboard() {
   const [aiAlerts, setAiAlerts] = useState<AdminProactiveSecurityAlertsOutput | null>(null);
   const [loadingAI, setLoadingAI] = useState(true);
+  const [language, setLanguage] = useState<LanguageCode>('hi');
   const { toast } = useToast();
   const data = SECURITY_DASHBOARD_DATA;
+
+  const t = TRANSLATIONS[language];
 
   useEffect(() => {
     async function fetchAIInsights() {
@@ -86,21 +87,21 @@ export default function SecuritySentinelDashboard() {
               <Shield className="w-8 h-8 text-background" />
             </div>
             <div>
-              <h1 className="text-2xl font-headline font-bold leading-none text-primary tracking-tight">सुरक्षा प्रहरी</h1>
+              <h1 className="text-2xl font-headline font-bold leading-none text-primary tracking-tight">{t.dashboardTitle}</h1>
               <p className="text-[10px] text-muted-foreground uppercase tracking-[0.2em] mt-1 font-black">SECURITY SENTINEL</p>
             </div>
           </div>
           
           <nav className="hidden xl:flex items-center gap-1">
             {[
-              { name: "होम", icon: LayoutDashboard },
-              { name: "पुलिस", icon: UserCheck },
-              { name: "अर्धसैनिक", icon: Users },
-              { name: "सीमा", icon: ShieldCheck },
-              { name: "आपदा", icon: Activity },
-              { name: "जांच", icon: Search },
-              { name: "रिपोर्ट", icon: FileText },
-              { name: "सेटिंग", icon: Settings }
+              { name: t.home, icon: LayoutDashboard },
+              { name: t.police, icon: UserCheck },
+              { name: t.paramilitary, icon: Users },
+              { name: t.border, icon: ShieldCheck },
+              { name: t.disaster, icon: Activity },
+              { name: t.investigation, icon: Search },
+              { name: t.report, icon: FileText },
+              { name: t.settings, icon: Settings }
             ].map((nav) => (
               <Button 
                 key={nav.name}
@@ -116,6 +117,21 @@ export default function SecuritySentinelDashboard() {
           </nav>
 
           <div className="flex items-center gap-4">
+            {/* Language Switcher */}
+            <Select value={language} onValueChange={(val: LanguageCode) => setLanguage(val)}>
+              <SelectTrigger className="w-[140px] h-9 bg-primary/5 border-primary/20 text-xs font-bold text-primary">
+                <Globe className="w-3.5 h-3.5 mr-2" />
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent className="bg-card border-primary/20">
+                {LANGUAGES.map((lang) => (
+                  <SelectItem key={lang.code} value={lang.code} className="text-xs">
+                    {lang.nativeName} ({lang.name})
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+
             <div className="flex items-center gap-2">
               <div 
                 className="hidden lg:flex items-center px-4 py-1.5 bg-primary/10 border border-primary/30 rounded-md text-xs font-black text-primary mr-2 uppercase tracking-tighter cursor-pointer hover:bg-primary hover:text-background transition-all"
@@ -131,8 +147,8 @@ export default function SecuritySentinelDashboard() {
               </Button>
               <div className="h-8 w-px bg-white/10 mx-2" />
               <div className="text-right hidden sm:block">
-                <p className="text-xs font-black text-primary uppercase">एडमिन पैनल</p>
-                <p className="text-[10px] text-muted-foreground uppercase tracking-wider font-bold">कमांड एंड कंट्रोल</p>
+                <p className="text-xs font-black text-primary uppercase">{t.adminPanel}</p>
+                <p className="text-[10px] text-muted-foreground uppercase tracking-wider font-bold">{t.commandControl}</p>
               </div>
               <div 
                 className="w-10 h-10 ml-2 rounded-full bg-primary/20 border border-primary/30 flex items-center justify-center text-primary font-bold cursor-pointer hover:bg-primary hover:text-background transition-all shadow-inner"
@@ -151,34 +167,34 @@ export default function SecuritySentinelDashboard() {
           <div className="flex flex-1 w-full gap-2">
             <div className="relative w-full max-w-xl group">
               <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground group-focus-within:text-primary transition-colors" />
-              <Input className="pl-12 h-12 bg-background/50 border-primary/10 focus:border-primary/50 focus:ring-primary/50 transition-all font-medium text-primary placeholder:text-muted-foreground" placeholder="बल/यूनिट/जवान/स्थान खोजें..." />
+              <Input className="pl-12 h-12 bg-background/50 border-primary/10 focus:border-primary/50 focus:ring-primary/50 transition-all font-medium text-primary placeholder:text-muted-foreground" placeholder={t.searchPlaceholder} />
             </div>
             <Select defaultValue="all" onValueChange={(val) => handleActionClick(`Filter: ${val}`)}>
               <SelectTrigger className="w-[200px] h-12 bg-background/50 border-primary/10 text-primary font-bold">
                 <Filter className="w-4 h-4 mr-2 text-primary" />
-                <SelectValue placeholder="फ़िल्टर: सभी बल" />
+                <SelectValue placeholder={t.allForces} />
               </SelectTrigger>
               <SelectContent className="bg-card border-primary/20">
-                <SelectItem value="all">सभी बल</SelectItem>
-                <SelectItem value="police">पुलिस</SelectItem>
+                <SelectItem value="all">{t.allForces}</SelectItem>
+                <SelectItem value="police">{t.police}</SelectItem>
                 <SelectItem value="bsf">BSF</SelectItem>
                 <SelectItem value="crpf">CRPF</SelectItem>
               </SelectContent>
             </Select>
           </div>
           <div className="flex flex-wrap gap-2">
-            <DataEntryForm />
-            <Button size="sm" variant="outline" className="border-primary/20 hover:border-primary bg-background/30 font-black uppercase text-[10px] tracking-widest" onClick={() => handleActionClick("Recruitment Drive")}>
-              <UserCheck className="w-4 h-4 mr-2 text-primary" /> भर्ती अभियान
+            <DataEntryForm labels={t} />
+            <Button size="sm" variant="outline" className="border-primary/20 hover:border-primary bg-background/30 font-black uppercase text-[10px] tracking-widest" onClick={() => handleActionClick(t.recruitment)}>
+              <UserCheck className="w-4 h-4 mr-2 text-primary" /> {t.recruitment}
             </Button>
-            <Button size="sm" variant="outline" className="border-primary/20 hover:border-primary bg-background/30 font-black uppercase text-[10px] tracking-widest" onClick={() => handleActionClick("Air Fleet Tracking")}>
-              <Plane className="w-4 h-4 mr-2 text-primary" /> हेलिकॉप्टर ट्रैकिंग
+            <Button size="sm" variant="outline" className="border-primary/20 hover:border-primary bg-background/30 font-black uppercase text-[10px] tracking-widest" onClick={() => handleActionClick(t.heliTracking)}>
+              <Plane className="w-4 h-4 mr-2 text-primary" /> {t.heliTracking}
             </Button>
-            <Button size="sm" variant="outline" className="border-primary/20 hover:border-primary bg-background/30 font-black uppercase text-[10px] tracking-widest" onClick={() => handleActionClick("Security Risk Assessment")}>
-              <BarChart3 className="w-4 h-4 mr-2 text-primary" /> सुरक्षा मूल्यांकन
+            <Button size="sm" variant="outline" className="border-primary/20 hover:border-primary bg-background/30 font-black uppercase text-[10px] tracking-widest" onClick={() => handleActionClick(t.securityRisk)}>
+              <BarChart3 className="w-4 h-4 mr-2 text-primary" /> {t.securityRisk}
             </Button>
-            <Button size="sm" variant="outline" className="border-primary/40 bg-primary/10 text-primary hover:bg-primary/20 font-black uppercase text-[10px] tracking-widest" onClick={() => handleActionClick("Disaster Response Alert")}>
-              <Zap className="w-4 h-4 mr-2 animate-bounce" /> आपदा अलर्ट
+            <Button size="sm" variant="outline" className="border-primary/40 bg-primary/10 text-primary hover:bg-primary/20 font-black uppercase text-[10px] tracking-widest" onClick={() => handleActionClick(t.disasterAlert)}>
+              <Zap className="w-4 h-4 mr-2 animate-bounce" /> {t.disasterAlert}
             </Button>
           </div>
         </div>
@@ -186,38 +202,38 @@ export default function SecuritySentinelDashboard() {
         {/* Top Metrics */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           <StatCard 
-            title="Total Personnel (कुल जवान)"
-            value={(data.mainMetrics.totalPersonnel / 100000).toFixed(1) + " लाख"}
-            subtitle="सभी सुरक्षा बल"
+            title={t.totalPersonnel}
+            value={(data.mainMetrics.totalPersonnel / 100000).toFixed(1) + (language === 'hi' ? " लाख" : " Lakh")}
+            subtitle={t.allForces}
             icon={Users}
-            trend="+0.5% वृद्धि"
+            trend="+0.5%"
             trendType="up"
             onClick={() => handleActionClick("Personnel Breakdown")}
           />
           <StatCard 
-            title="Police Stations (पुलिस थाने)"
+            title={t.policeStations}
             value={data.mainMetrics.policeStations.toLocaleString()}
-            subtitle={`▲ ${data.mainMetrics.newPoliceStationsThisYear} नए इस वर्ष`}
+            subtitle={`▲ ${data.mainMetrics.newPoliceStationsThisYear} ${t.newThisYear}`}
             icon={MapPin}
-            trend="आधुनिकीकरण जारी"
+            trend="Modernizing"
             trendType="up"
             onClick={() => handleActionClick("Station Network Analysis")}
           />
           <StatCard 
-            title="Border Posts (सीमा चौकियां)"
+            title={t.borderPosts}
             value={data.mainMetrics.borderPosts.toLocaleString()}
-            subtitle="सक्रिय चौकियां"
+            subtitle={t.activePosts}
             icon={Crosshair}
-            trend="पूर्ण सुरक्षा"
+            trend="Secured"
             trendType="up"
             onClick={() => handleActionClick("Border Sector Intelligence")}
           />
           <StatCard 
-            title="Air Assets (विमान/हेलि)"
+            title={t.airAssets}
             value={data.mainMetrics.aircraftHelicopters}
-            subtitle={`▲ ${data.mainMetrics.newAircraftThisYear} नई शामिल`}
+            subtitle={`▲ ${data.mainMetrics.newAircraftThisYear} ${t.newThisYear}`}
             icon={Plane}
-            trend="तकनीकी अपग्रेड"
+            trend="Active"
             trendType="up"
             onClick={() => handleActionClick("Air Wing Maintenance Status")}
           />
@@ -226,15 +242,15 @@ export default function SecuritySentinelDashboard() {
         {/* AI Section */}
         <section className="bg-primary/5 border border-primary/20 rounded-2xl p-8 relative overflow-hidden group shadow-[0_0_50px_rgba(7,241,214,0.05)] transition-all hover:shadow-[0_0_50px_rgba(7,241,214,0.1)]">
           <div className="absolute top-0 left-0 w-2 h-full bg-primary animate-pulse" />
-          <AIAlerts alerts={aiAlerts} isLoading={loadingAI} />
+          <AIAlerts alerts={aiAlerts} isLoading={loadingAI} labels={t} />
         </section>
 
         {/* Geographic & Tables */}
         <div className="grid grid-cols-1 xl:grid-cols-3 gap-8">
           <div className="xl:col-span-2 space-y-8">
-            <GeographicView deployments={data.geographicDeployments} />
-            <ForceTable forces={data.forceDetails} />
-            <StatePoliceTable states={data.statePoliceStatus} />
+            <GeographicView deployments={data.geographicDeployments} title={t.geographicView} />
+            <ForceTable forces={data.forceDetails} title={t.forceDetailed} />
+            <StatePoliceTable states={data.statePoliceStatus} title={t.statePoliceStatus} />
             
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               {/* NDRF Section */}
@@ -242,9 +258,9 @@ export default function SecuritySentinelDashboard() {
                 <CardHeader className="flex flex-row items-center justify-between">
                   <CardTitle className="font-headline text-xl flex items-center gap-3 text-primary uppercase tracking-tight">
                     <Activity className="w-6 h-6 animate-pulse" />
-                    🚨 आपदा प्रतिक्रिया बल (NDRF)
+                    🚨 {t.ndrfStatus}
                   </CardTitle>
-                  <Badge variant="outline" className="border-primary/20 text-primary uppercase text-[10px] font-black">{data.ndrfDeployment.totalTeams} टीमें तैनात</Badge>
+                  <Badge variant="outline" className="border-primary/20 text-primary uppercase text-[10px] font-black">{data.ndrfDeployment.totalTeams} Teams Deployed</Badge>
                 </CardHeader>
                 <div className="px-6 pb-6 space-y-4">
                   {data.ndrfDeployment.teamDeployments.map((team, idx) => (
@@ -258,7 +274,7 @@ export default function SecuritySentinelDashboard() {
                         <p className="text-[10px] text-muted-foreground font-bold uppercase tracking-widest">{team.reason}</p>
                       </div>
                       <div className="flex items-center gap-5">
-                        <Badge variant="outline" className="font-mono text-primary border-primary/20 px-3 bg-primary/5">{team.teams} टीम</Badge>
+                        <Badge variant="outline" className="font-mono text-primary border-primary/20 px-3 bg-primary/5">{team.teams} T</Badge>
                         <span className="text-2xl hover:scale-150 transition-transform cursor-help">{team.status}</span>
                       </div>
                     </div>
@@ -271,7 +287,7 @@ export default function SecuritySentinelDashboard() {
                 <CardHeader>
                   <CardTitle className="font-headline text-xl flex items-center gap-3 text-primary uppercase tracking-tight">
                     <TrendingUp className="w-6 h-6" />
-                    पुलिस जनसंख्या अनुपात
+                    Police-Population Ratio
                   </CardTitle>
                 </CardHeader>
                 <div className="px-6 pb-6 space-y-6">
@@ -280,24 +296,24 @@ export default function SecuritySentinelDashboard() {
                       className="p-6 rounded-xl bg-primary/5 border border-primary/20 hover:bg-primary/10 transition-all group cursor-pointer"
                       onClick={() => handleActionClick("National Average Data")}
                     >
-                       <p className="text-[10px] uppercase text-muted-foreground font-black tracking-[0.2em] mb-2 border-l-2 border-primary pl-2">राष्ट्रीय औसत</p>
-                       <p className="text-4xl font-black text-primary group-hover:scale-105 transition-transform">{data.nationalPolicePopulationRatioAvg} <span className="text-xs font-normal">प्रति लाख</span></p>
+                       <p className="text-[10px] uppercase text-muted-foreground font-black tracking-[0.2em] mb-2 border-l-2 border-primary pl-2">National Avg</p>
+                       <p className="text-4xl font-black text-primary group-hover:scale-105 transition-transform">{data.nationalPolicePopulationRatioAvg} <span className="text-xs font-normal">per Lakh</span></p>
                     </div>
                     <div className="flex justify-between items-center p-5 rounded-xl bg-white/5 border border-white/10 hover:border-primary/20 transition-all">
                       <div className="cursor-pointer group" onClick={() => handleActionClick("Top State: Delhi")}>
-                        <p className="text-[10px] uppercase text-muted-foreground font-black tracking-tight mb-1">सर्वश्रेष्ठ प्रदर्शन</p>
-                        <p className="text-sm font-black text-primary group-hover:translate-x-1 transition-transform">दिल्ली (450) 🟢</p>
+                        <p className="text-[10px] uppercase text-muted-foreground font-black tracking-tight mb-1">Best</p>
+                        <p className="text-sm font-black text-primary group-hover:translate-x-1 transition-transform">Delhi (450) 🟢</p>
                       </div>
                       <div className="text-right cursor-pointer group" onClick={() => handleActionClick("Low State: Bihar")}>
-                        <p className="text-[10px] uppercase text-muted-foreground font-black tracking-tight mb-1">सबसे खराब</p>
-                        <p className="text-sm font-black text-destructive group-hover:-translate-x-1 transition-transform">बिहार (95) 🔴</p>
+                        <p className="text-[10px] uppercase text-muted-foreground font-black tracking-tight mb-1">Worst</p>
+                        <p className="text-sm font-black text-destructive group-hover:-translate-x-1 transition-transform">Bihar (95) 🔴</p>
                       </div>
                     </div>
                     <div 
                       className="p-4 rounded-xl border border-dashed border-primary/40 text-center bg-primary/5 cursor-pointer hover:bg-primary/10 transition-all"
                       onClick={() => handleActionClick("UN Standard Guidelines")}
                     >
-                       <p className="text-xs uppercase text-primary font-black tracking-widest">लक्ष्य: {data.nationalPolicePopulationRatioTarget} प्रति लाख (UN मानक)</p>
+                       <p className="text-xs uppercase text-primary font-black tracking-widest">Target: {data.nationalPolicePopulationRatioTarget} (UN Standard)</p>
                     </div>
                   </div>
                 </div>
@@ -308,15 +324,15 @@ export default function SecuritySentinelDashboard() {
           </div>
 
           <div className="space-y-8">
-            <BorderSecurity borders={data.borderSecurityStatus} />
-            <InvestigationStats stats={data.investigationAgencyStatus} />
+            <BorderSecurity borders={data.borderSecurityStatus} title={t.borderSecurity} />
+            <InvestigationStats stats={data.investigationAgencyStatus} title={t.investigationStats} />
             
             {/* Female Police Stats box */}
             <Card className="border-primary/20 bg-card/40 backdrop-blur-sm shadow-xl hover:border-primary/40 transition-all">
                <CardHeader>
                  <CardTitle className="font-headline text-xl flex items-center gap-3 text-primary uppercase tracking-tight">
                    <Users className="w-6 h-6" />
-                   महिला पुलिस प्रतिशत
+                   Female Police %
                  </CardTitle>
                </CardHeader>
                <div className="px-6 pb-6 space-y-6">
@@ -324,38 +340,38 @@ export default function SecuritySentinelDashboard() {
                   className="p-6 rounded-xl bg-primary/5 border border-primary/20 cursor-pointer hover:bg-primary/10 transition-all group"
                   onClick={() => handleActionClick("National Gender Diversity Report")}
                  >
-                    <p className="text-[10px] uppercase text-muted-foreground font-black tracking-[0.2em] mb-2 border-l-2 border-primary pl-2">राष्ट्रीय औसत</p>
+                    <p className="text-[10px] uppercase text-muted-foreground font-black tracking-[0.2em] mb-2 border-l-2 border-primary pl-2">National Avg</p>
                     <p className="text-4xl font-black text-primary group-hover:scale-105 transition-transform">{data.nationalFemalePolicePercentAvg}%</p>
                  </div>
                  <div className="grid grid-cols-2 gap-4 text-[10px] font-black uppercase">
                     <div className="p-4 rounded-xl bg-primary/10 border border-primary/30 cursor-pointer hover:bg-primary/20 transition-all" onClick={() => handleActionClick("Top Gender: Delhi")}>
-                       <p className="text-primary tracking-tight">सर्वश्रेष्ठ: दिल्ली (15.6%) 🟢</p>
+                       <p className="text-primary tracking-tight">Best: Delhi (15.6%) 🟢</p>
                     </div>
                     <div className="p-4 rounded-xl bg-destructive/10 border border-destructive/30 cursor-pointer hover:bg-destructive/20 transition-all" onClick={() => handleActionClick("Low Gender: UP")}>
-                       <p className="text-destructive tracking-tight">सबसे खराब: UP (8.5%) 🔴</p>
+                       <p className="text-destructive tracking-tight">Worst: UP (8.5%) 🔴</p>
                     </div>
                  </div>
                  <div className="p-4 border-t border-primary/10 text-center">
-                    <p className="text-[10px] text-muted-foreground font-black uppercase tracking-widest">लक्ष्य: 20% (सरकारी लक्ष्य)</p>
+                    <p className="text-[10px] text-muted-foreground font-black uppercase tracking-widest">Target: 20% (Govt Target)</p>
                  </div>
                </div>
             </Card>
 
-            <MartyrsMemorial />
+            <MartyrsMemorial title={t.martyrsMemorial} />
 
             <Card className="border-primary/20 bg-card/40 backdrop-blur-sm shadow-xl">
                <CardHeader>
                  <CardTitle className="font-headline text-xl flex items-center gap-3 uppercase tracking-tight">
                    <History className="w-6 h-6 text-primary" />
-                   सीमा घुसपैठ ऐतिहासिक रुझान
+                   {t.historicalTrends}
                  </CardTitle>
                </CardHeader>
                <div className="px-6 pb-6 space-y-4">
                  <div className="flex justify-between text-[10px] uppercase text-muted-foreground font-black tracking-[0.3em] border-b border-primary/30 pb-4 mb-2">
-                   <span>वर्ष</span>
-                   <span>पश्चिमी</span>
-                   <span>पूर्वी</span>
-                   <span>उत्तरी</span>
+                   <span>Year</span>
+                   <span>Western</span>
+                   <span>Eastern</span>
+                   <span>Northern</span>
                  </div>
                  {data.historicalInfiltrationData?.map((item, idx) => (
                     <div 
@@ -379,20 +395,20 @@ export default function SecuritySentinelDashboard() {
            <div className="flex items-center gap-5 p-6 bg-primary/5 rounded-2xl border border-primary/20 shadow-inner group cursor-pointer hover:bg-primary/10 transition-all" onClick={() => handleActionClick("Sync Status Check")}>
              <div className="w-4 h-4 rounded-full bg-primary animate-ping" />
              <div>
-               <p className="font-black text-primary text-xs uppercase tracking-[0.2em]">लाइव डेटा सिंक सक्रिय</p>
-               <p className="text-[10px] text-muted-foreground font-bold uppercase tracking-widest">कमांड सेंटर से सुरक्षित कनेक्शन</p>
+               <p className="font-black text-primary text-xs uppercase tracking-[0.2em]">Live Data Sync Active</p>
+               <p className="text-[10px] text-muted-foreground font-bold uppercase tracking-widest">Secure Link to Command Center</p>
              </div>
            </div>
            <div className="flex items-center gap-5 p-6 bg-white/5 rounded-2xl border border-white/10 shadow-inner group cursor-pointer hover:bg-white/10 transition-all" onClick={() => handleActionClick("Annual Personnel Growth Chart")}>
              <TrendingUp className="w-8 h-8 text-primary group-hover:scale-125 transition-transform" />
              <div>
-               <p className="font-black text-xs uppercase tracking-[0.2em] text-white/90">वार्षिक जवान वृद्धि: 0.8%</p>
-               <p className="text-[10px] text-muted-foreground font-bold uppercase tracking-widest">सभी बलों का संयुक्त औसत</p>
+               <p className="font-black text-xs uppercase tracking-[0.2em] text-white/90">Personnel Growth: 0.8%</p>
+               <p className="text-[10px] text-muted-foreground font-bold uppercase tracking-widest">Combined Average of All Forces</p>
              </div>
            </div>
            <div className="flex items-center justify-center text-[10px] text-muted-foreground font-black uppercase tracking-[0.4em] opacity-40 text-center flex-col gap-2">
-             <span>© 2026 सुरक्षा प्रहरी कमांड एंड कंट्रोल सेंटर</span>
-             <span className="text-primary opacity-60">भारत सरकार</span>
+             <span>© 2026 {t.dashboardTitle} Command & Control</span>
+             <span className="text-primary opacity-60">Govt of India</span>
            </div>
         </div>
       </main>

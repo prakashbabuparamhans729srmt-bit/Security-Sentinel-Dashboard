@@ -22,28 +22,28 @@ interface ForceDetail {
   status: "🔴" | "🟡" | "🟢";
 }
 
-export function ForceTable({ forces }: { forces: ForceDetail[] }) {
+export function ForceTable({ forces, title }: { forces: ForceDetail[], title: string }) {
   const { toast } = useToast();
 
   const handleRowClick = (forceName: string) => {
     toast({
-      title: `बल विवरण (Force Details): ${forceName}`,
-      description: "सुरक्षित डेटाबेस से विस्तृत रिपोर्ट प्राप्त की जा रही है...",
+      title: `Force Protocol: ${forceName}`,
+      description: "Accessing secure database for detailed unit analysis...",
     });
   };
 
   return (
     <Card className="border-primary/20 bg-card/40 backdrop-blur-sm shadow-2xl">
       <CardHeader>
-        <CardTitle className="font-headline text-primary">Force-wise Detailed Analytics (बलवार विवरण)</CardTitle>
+        <CardTitle className="font-headline text-primary uppercase tracking-tight">{title}</CardTitle>
       </CardHeader>
       <CardContent>
         <Table>
           <TableHeader>
             <TableRow className="hover:bg-transparent border-primary/10">
-              <TableHead className="text-muted-foreground font-black uppercase text-[10px]">Force Name (बल)</TableHead>
-              <TableHead className="text-right text-muted-foreground font-black uppercase text-[10px]">Sanctioned (स्वीकृत)</TableHead>
-              <TableHead className="text-right text-muted-foreground font-black uppercase text-[10px]">Deployed (तैनात)</TableHead>
+              <TableHead className="text-muted-foreground font-black uppercase text-[10px]">Force</TableHead>
+              <TableHead className="text-right text-muted-foreground font-black uppercase text-[10px]">Sanctioned</TableHead>
+              <TableHead className="text-right text-muted-foreground font-black uppercase text-[10px]">Deployed</TableHead>
               <TableHead className="text-right text-muted-foreground font-black uppercase text-[10px]">Vacancies (%)</TableHead>
               <TableHead className="text-right text-muted-foreground font-black uppercase text-[10px]">Ratio</TableHead>
               <TableHead className="text-right text-muted-foreground font-black uppercase text-[10px]">Posts/Stations</TableHead>

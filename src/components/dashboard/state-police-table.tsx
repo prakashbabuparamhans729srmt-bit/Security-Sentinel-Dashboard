@@ -22,34 +22,34 @@ interface StatePoliceStatus {
   status: "🔴" | "🟡" | "🟢";
 }
 
-export function StatePoliceTable({ states }: { states: StatePoliceStatus[] }) {
+export function StatePoliceTable({ states, title }: { states: StatePoliceStatus[], title: string }) {
   const { toast } = useToast();
 
   const handleStateClick = (state: string) => {
     toast({
-      title: `राज्य पुलिस डेटा: ${state}`,
-      description: "अपराध दर और तैनाती विश्लेषण अपडेट किया जा रहा है...",
+      title: `State Intelligence: ${state}`,
+      description: "Opening crime rate and deployment analytics...",
     });
   };
 
   return (
     <Card className="border-primary/20 bg-card/40 backdrop-blur-sm shadow-2xl">
       <CardHeader>
-        <CardTitle className="font-headline text-lg flex items-center gap-2 text-primary">
+        <CardTitle className="font-headline text-lg flex items-center gap-2 text-primary uppercase tracking-tight">
           <ClipboardList className="w-5 h-5" />
-          राज्यवार पुलिस बल स्थिति
+          {title}
         </CardTitle>
       </CardHeader>
       <CardContent>
         <Table>
           <TableHeader>
             <TableRow className="border-primary/5 hover:bg-transparent">
-              <TableHead className="text-muted-foreground font-black uppercase text-[10px]">राज्य</TableHead>
-              <TableHead className="text-right text-muted-foreground font-black uppercase text-[10px]">पुलिस कर्मी</TableHead>
-              <TableHead className="text-right text-muted-foreground font-black uppercase text-[10px]">प्रति लाख जनसंख्या</TableHead>
-              <TableHead className="text-right text-muted-foreground font-black uppercase text-[10px]">महिला पुलिस (%)</TableHead>
-              <TableHead className="text-right text-muted-foreground font-black uppercase text-[10px]">अपराध दर</TableHead>
-              <TableHead className="text-center text-muted-foreground font-black uppercase text-[10px]">स्थिति</TableHead>
+              <TableHead className="text-muted-foreground font-black uppercase text-[10px]">State</TableHead>
+              <TableHead className="text-right text-muted-foreground font-black uppercase text-[10px]">Personnel</TableHead>
+              <TableHead className="text-right text-muted-foreground font-black uppercase text-[10px]">Ratio (/Lakh)</TableHead>
+              <TableHead className="text-right text-muted-foreground font-black uppercase text-[10px]">Female (%)</TableHead>
+              <TableHead className="text-right text-muted-foreground font-black uppercase text-[10px]">Crime Rate</TableHead>
+              <TableHead className="text-center text-muted-foreground font-black uppercase text-[10px]">Status</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
