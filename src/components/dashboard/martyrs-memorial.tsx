@@ -4,15 +4,18 @@
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Heart, ShieldCheck, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { useToast } from "@/hooks/use-toast";
 
-export function MartyrsMemorial({ title }: { title: string }) {
-  const { toast } = useToast();
+interface MartyrsMemorialProps {
+  title: string;
+  labels: Record<string, string>;
+  onActionClick: (action: string) => void;
+}
 
+export function MartyrsMemorial({ title, labels, onActionClick }: MartyrsMemorialProps) {
   return (
     <Card className="border-primary/20 bg-primary/5 hover:border-primary/40 transition-all overflow-hidden group">
       <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
-        <Heart className="w-24 h-24 text-primary fill-primary" />
+        <Heart className="w-24 h-24 text-primary fill-primary active-icon" onClick={() => onActionClick("Memorial Icon")} />
       </div>
       <CardHeader>
         <CardTitle className="font-headline text-lg flex items-center gap-2 text-primary uppercase tracking-tight">
@@ -21,30 +24,36 @@ export function MartyrsMemorial({ title }: { title: string }) {
         </CardTitle>
       </CardHeader>
       <CardContent className="space-y-4">
-        <p className="text-xs text-muted-foreground leading-relaxed">
-          Saluting the brave hearts who sacrificed their lives for the nation. This section tracks memorials and family support status.
+        <p className="text-xs text-muted-foreground leading-relaxed font-medium">
+          {labels.salutingBraves}
         </p>
         <div className="grid grid-cols-1 gap-2">
-          <div className="flex items-center justify-between p-2 bg-white/5 rounded border border-white/10 hover:bg-white/10 transition-colors cursor-pointer">
-             <span className="text-xs font-bold flex items-center gap-2">
-               <ShieldCheck className="w-3 h-3 text-primary" /> List of Martyrs
+          <div 
+            className="flex items-center justify-between p-3 bg-white/5 rounded border border-white/10 hover:bg-white/10 transition-colors cursor-pointer active:scale-[0.98]"
+            onClick={() => onActionClick(labels.listMartyrs)}
+          >
+             <span className="text-xs font-bold flex items-center gap-2 uppercase">
+               <ShieldCheck className="w-3.5 h-3.5 text-primary" /> {labels.listMartyrs}
              </span>
-             <ChevronRight className="w-3 h-3 text-muted-foreground" />
+             <ChevronRight className="w-3.5 h-3.5 text-muted-foreground" />
           </div>
-          <div className="flex items-center justify-between p-2 bg-white/5 rounded border border-white/10 hover:bg-white/10 transition-colors cursor-pointer">
-             <span className="text-xs font-bold flex items-center gap-2">
-               <ShieldCheck className="w-3 h-3 text-primary" /> Family Support Status
+          <div 
+            className="flex items-center justify-between p-3 bg-white/5 rounded border border-white/10 hover:bg-white/10 transition-colors cursor-pointer active:scale-[0.98]"
+            onClick={() => onActionClick(labels.familySupport)}
+          >
+             <span className="text-xs font-bold flex items-center gap-2 uppercase">
+               <ShieldCheck className="w-3.5 h-3.5 text-primary" /> {labels.familySupport}
              </span>
-             <ChevronRight className="w-3 h-3 text-muted-foreground" />
+             <ChevronRight className="w-3.5 h-3.5 text-muted-foreground" />
           </div>
         </div>
         <Button 
           variant="outline" 
           size="sm" 
-          className="w-full border-primary/20 text-primary hover:bg-primary/10 text-[10px] font-black uppercase"
-          onClick={() => toast({ title: "Shraddhanjali Arpit", description: "The nation will never forget their sacrifice." })}
+          className="w-full border-primary/20 text-primary hover:bg-primary/10 text-[10px] font-black uppercase tracking-widest active-icon"
+          onClick={() => onActionClick(labels.payTribute)}
         >
-          Pay Tribute
+          {labels.payTribute}
         </Button>
       </CardContent>
     </Card>
